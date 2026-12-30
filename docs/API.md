@@ -2,8 +2,6 @@
 
 Paths, roles and rules come from our SRS. The JSON field names are a **proposal**: check them before you build, and change this file if something does not work.
 
-**Owners:** Kevil (auth, incidents), Dhyey (vulnerabilities), Harmin (users), Shloka (dashboard)
-
 ## Rules for every endpoint
 
 - Every path starts with `/api`.
@@ -116,7 +114,7 @@ The reply has the fields that were sent, plus `score`, `rating`, `status`, `repo
 | `GET /api/admin/users` | Admin | | List of users |
 | `PATCH /api/admin/users/:id` | Admin | `role` or `active` | The updated user |
 
-## Questions to settle as a group
+## Open questions
 
 1. **Who can we assign to?** The assign dropdown needs a list of Analysts, but the SRS only gives a user list to Admins. Suggestion: add `GET /api/users/analysts` for Analysts and Admins, returning `_id` and `name` only.
 2. **`POST /api/admin/users`** is in the SRS endpoint table, but no requirement uses it, because people register themselves. Suggestion: leave it out of Sprint 1.
