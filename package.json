@@ -1,0 +1,27 @@
+{
+  "name": "sentineldesk",
+  "version": "1.0.0",
+  "description": "Security incident and vulnerability management platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "echo \"Tests will be configured separately\""
+  },
+  "keywords": [
+    "cybersecurity",
+    "incident-management",
+    "vulnerability-management"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+  "node": ">=20"
+},
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.0.0",
+    "mongoose": "^9.0.0"
+  }
+}
