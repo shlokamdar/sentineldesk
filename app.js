@@ -2,6 +2,8 @@
 const express = require('express');
 const path = require('path');
 
+const authRoutes = require('./routes/auth.routes');
+
 const app = express();
 
 // Parse incoming JSON requests
@@ -10,7 +12,7 @@ app.use(express.json());
 // Serve frontend static files
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Basic health-check endpoint
+// Health-check endpoint
 app.get('/api/health', (req, res) => {
     res.status(200).json({
         statusCode: 200,
@@ -21,6 +23,9 @@ app.get('/api/health', (req, res) => {
         message: 'API is healthy'
     });
 });
+
+// Authentication routes
+app.use('/api/auth', authRoutes);
 
 // Handle unknown API routes
 app.use('/api', (req, res) => {
